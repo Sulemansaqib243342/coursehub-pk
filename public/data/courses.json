@@ -1,7 +1,7 @@
-[
+﻿[
   {
     "id": "coursera-1year-shared",
-    "name": "Coursera Plus — 1 Year (Shared)",
+    "name": "Coursera Plus - 1 Year (Shared)",
     "slug": "coursera-plus-1-year-shared",
     "duration": "1 Year (Shared)",
     "price_pkr": 1000,
@@ -9,7 +9,7 @@
     "discount_percent": 75,
     "badge": "Most Affordable",
     "badge_color": "blue",
-    "description": "Expand your skills and advance your career with Coursera Plus, an all-in-one learning subscription offering access to thousands of courses and professional learning programs from leading universities and companies.",
+    "description": "Expand your skills and advance your career with Coursera Plus, an all-in-one learning subscription offering access to thousands of courses from leading universities and companies.",
     "features": [
       "Activation: Shared Credentials",
       "Delivery: 0.5 hours estimated time",
@@ -31,7 +31,7 @@
   },
   {
     "id": "coursera-6month-private",
-    "name": "Coursera Plus — 6 Months (Private)",
+    "name": "Coursera Plus - 6 Months (Private)",
     "slug": "coursera-plus-6-months-private",
     "duration": "6 Months (Private)",
     "price_pkr": 2000,
@@ -39,9 +39,9 @@
     "discount_percent": 75,
     "badge": "Recommended",
     "badge_color": "green",
-    "description": "Expand your skills and advance your career with Coursera Plus, an all-in-one learning subscription offering access to thousands of courses and professional learning programs from leading universities and companies.",
+    "description": "Expand your skills and advance your career with Coursera Plus, an all-in-one learning subscription offering access to thousands of courses from leading universities and companies.",
     "features": [
-      "Activation: On client’s email",
+      "Activation: On clients email",
       "Delivery: 0.5 hours estimated time",
       "Plan Duration: 6 Months",
       "Thousands of Online Courses",
@@ -61,17 +61,17 @@
   },
   {
     "id": "coursera-1year-private",
-    "name": "Coursera Plus — 1 Year (Private)",
+    "name": "Coursera Plus - 1 Year (Private)",
     "slug": "coursera-plus-1-year-private",
     "duration": "1 Year (Private)",
     "price_pkr": 3000,
     "original_price_pkr": 12000,
     "discount_percent": 75,
-    "badge": "🔥 Most Popular",
+    "badge": "Most Popular",
     "badge_color": "orange",
-    "description": "Expand your skills and advance your career with Coursera Plus, an all-in-one learning subscription offering access to thousands of courses and professional learning programs from leading universities and companies.",
+    "description": "Expand your skills and advance your career with Coursera Plus, an all-in-one learning subscription offering access to thousands of courses from leading universities and companies.",
     "features": [
-      "Activation: On client’s email",
+      "Activation: On clients email",
       "Delivery: 0.5 hours estimated time",
       "Plan Duration: 1 Year",
       "Thousands of Online Courses",
@@ -91,17 +91,17 @@
   },
   {
     "id": "coursera-lifetime-private",
-    "name": "Coursera Plus — Lifetime (Private)",
+    "name": "Coursera Plus - Lifetime (Private)",
     "slug": "coursera-plus-lifetime-private",
     "duration": "Lifetime (Private)",
     "price_pkr": 5000,
     "original_price_pkr": 20000,
     "discount_percent": 75,
-    "badge": "🎯 Ultimate Access",
+    "badge": "Ultimate Access",
     "badge_color": "purple",
-    "description": "Expand your skills and advance your career with Coursera Plus, an all-in-one learning subscription offering access to thousands of courses and professional learning programs from leading universities and companies.",
+    "description": "Expand your skills and advance your career with Coursera Plus, an all-in-one learning subscription offering access to thousands of courses from leading universities and companies.",
     "features": [
-      "Activation: On client’s email",
+      "Activation: On clients email",
       "Delivery: 0.5 hours estimated time",
       "Plan Duration: Lifetime",
       "Thousands of Online Courses",

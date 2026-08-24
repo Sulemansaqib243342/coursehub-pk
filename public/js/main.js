@@ -82,11 +82,7 @@ function initAnimations() {
     });
   });
 
-  // Course cards
-  gsap.from('.course-card', {
-    scrollTrigger: { trigger: '.courses-section', start: 'top 75%' },
-    y: 80, opacity: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out'
-  });
+  // Course cards are loaded async — animated inside loadCourses() after render
 
   // Feature cards
   gsap.from('.feature-card', {
@@ -116,19 +112,22 @@ function initAnimations() {
   animateCounters();
 }
 
-/* ── Counter Animations ── */
+/* 🚀 Counter Animations 🚀 */
 function animateCounters() {
   const counters = document.querySelectorAll('[data-count]');
   counters.forEach(counter => {
-    const target = parseInt(counter.getAttribute('data-count'));
+    const target = parseInt(counter.getAttribute('data-count')) || 0;
     ScrollTrigger.create({
       trigger: counter,
       start: 'top 85%',
       onEnter: () => {
-        gsap.from({ val: 0 }, {
-          val: target, duration: 2, ease: 'power2.out',
-          onUpdate: function () {
-            counter.textContent = Math.round(this.targets()[0].val).toLocaleString();
+        let obj = { val: 0 };
+        gsap.to(obj, {
+          val: target, 
+          duration: 2, 
+          ease: 'power2.out',
+          onUpdate: () => {
+            counter.textContent = Math.round(obj.val).toLocaleString();
           }
         });
       },
@@ -292,7 +291,7 @@ function updateCartUI() {
   }
 }
 
-/* ── Load Courses from API ── */
+/* ── Load Courses from Static JSON ── */
 async function loadCourses() {
   const grid = document.getElementById('courses-grid');
   if (!grid) return;
@@ -303,7 +302,10 @@ async function loadCourses() {
 
     loadedCoursesList = courses;
 
+    // Clear loading spinner
     grid.innerHTML = '';
+
+    // Inject cards
     courses.forEach(course => {
       grid.insertAdjacentHTML('beforeend', buildCourseCard(course));
     });
@@ -315,12 +317,16 @@ async function loadCourses() {
       });
     }
 
-    // Re-trigger GSAP for new cards
-    gsap.from('.course-card', { y: 60, opacity: 0, duration: 0.7, stagger: 0.15, ease: 'power3.out' });
+    // Animate cards AFTER they exist in the DOM — use fromTo so they always end visible
+    const cards = grid.querySelectorAll('.course-card');
+    gsap.fromTo(cards,
+      { y: 60, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.15, ease: 'power3.out', clearProps: 'all' }
+    );
 
   } catch (err) {
-    grid.innerHTML = `<p class="error-msg">Failed to load courses. Please check your server connection.</p>`;
-    console.error(err);
+    grid.innerHTML = `<p class="error-msg">Failed to load plans. Please refresh the page.</p>`;
+    console.error('loadCourses error:', err);
   }
 }
 
