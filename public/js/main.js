@@ -298,14 +298,13 @@ async function loadCourses() {
   if (!grid) return;
 
   try {
-    const res = await fetch('/api/courses');
-    const data = await res.json();
-    if (!data.success) throw new Error(data.message);
+    const res = await fetch('/data/courses.json');
+    const courses = await res.json();
 
-    loadedCoursesList = data.courses;
+    loadedCoursesList = courses;
 
     grid.innerHTML = '';
-    data.courses.forEach(course => {
+    courses.forEach(course => {
       grid.insertAdjacentHTML('beforeend', buildCourseCard(course));
     });
 
@@ -390,11 +389,11 @@ orderForm?.addEventListener('submit', async (e) => {
     message: document.getElementById('order-message')?.value.trim() || '',
   };
 
-  // Find price
+  // Find price from static file
   try {
-    const res = await fetch('/api/courses');
-    const data = await res.json();
-    const course = data.courses.find(c => c.id === formData.course_id);
+    const res = await fetch('/data/courses.json');
+    const courses = await res.json();
+    const course = courses.find(c => c.id === formData.course_id);
     if (course) {
       formData.price_pkr = course.price_pkr;
       formData.duration = course.duration;
@@ -402,26 +401,26 @@ orderForm?.addEventListener('submit', async (e) => {
   } catch (_) {}
 
   try {
-    const res = await fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
-    });
-    const data = await res.json();
+    // Generate WhatsApp Message directly
+    const text = `New Order!%0A` +
+                 `Name: ${formData.name}%0A` +
+                 `Phone: ${formData.phone}%0A` +
+                 `Course: ${formData.course_name}%0A` +
+                 `Price: PKR ${formData.price_pkr || 'N/A'}%0A` +
+                 `Duration: ${formData.duration || 'N/A'}%0A` +
+                 `Message: ${formData.message}`;
+    
+    const whatsappLink = `https://wa.me/923707162776?text=${text}`;
 
-    if (data.success) {
-      showToast('Order submitted! 🎉 Opening WhatsApp for confirmation...', 'success');
-      orderForm.reset();
+    showToast('Order submitted! 🚀 Opening WhatsApp for confirmation...', 'success');
+    orderForm.reset();
 
-      // Open WhatsApp
-      setTimeout(() => {
-        window.open(data.whatsapp_link, '_blank');
-      }, 800);
-    } else {
-      showToast('Error: ' + data.message, 'error');
-    }
+    // Open WhatsApp
+    setTimeout(() => {
+      window.open(whatsappLink, '_blank');
+    }, 800);
   } catch (err) {
-    showToast('Could not connect to the server. Please try again.', 'error');
+    showToast('Something went wrong. Please try again.', 'error');
   } finally {
     btn.innerHTML = originalText;
     btn.disabled = false;
@@ -445,23 +444,20 @@ contactForm?.addEventListener('submit', async (e) => {
   };
 
   try {
-    const res = await fetch('/api/contact', {
+    const res = await fetch('/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(formData)
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        'form-name': 'contact',
+        ...formData
+      }).toString()
     });
-    const data = await res.json();
 
-    if (data.success) {
-      let successMsg = 'Message sent successfully! 📨';
-      if (data.preview_url) {
-        successMsg += ` (Preview sent mail here: ${data.preview_url})`;
-        console.log('Ethereal Mail Preview URL:', data.preview_url);
-      }
-      showToast(successMsg, 'success');
+    if (res.ok) {
+      showToast('Message sent successfully! 🚀', 'success');
       contactForm.reset();
     } else {
-      showToast('Error: ' + data.message, 'error');
+      showToast('Error sending message. Please try again.', 'error');
     }
   } catch (err) {
     showToast('Failed to connect to the server.', 'error');
@@ -500,16 +496,14 @@ async function populateOrderSelect() {
   const select = document.getElementById('order-course');
   if (!select) return;
   try {
-    const res = await fetch('/api/courses');
-    const data = await res.json();
-    if (data.success) {
-      data.courses.forEach(c => {
-        const opt = document.createElement('option');
-        opt.value = c.id;
-        opt.textContent = `${c.name} — PKR ${c.price_pkr.toLocaleString()}`;
-        select.appendChild(opt);
-      });
-    }
+    const res = await fetch('/data/courses.json');
+    const courses = await res.json();
+    courses.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = `${c.name} — PKR ${c.price_pkr.toLocaleString()}`;
+      select.appendChild(opt);
+    });
   } catch (_) {}
 }
 
